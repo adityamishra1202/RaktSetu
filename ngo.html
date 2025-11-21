@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RaktSetu – NGO Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --red: #C41E3A; --dark-red: #9D0F14; --gold: #B89778; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fff; color:#333; }
+    .page { display:none; min-height:100vh; }
+    .page.active { display:block; }
+    .top-bar { background:var(--dark-red); color:white; text-align:center; font-size:11px; padding:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    header { background:var(--red); color:white; position:sticky; top:0; z-index:1000; box-shadow:0 4px 20px rgba(196,30,58,0.25); }
+    .header-main { padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .logo { font-size:24px; font-weight:800; }
+    .logo span { color:#FFD700; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; font-size:13px; }
+    nav a { color:white; padding:7px 12px; border-radius:6px; }
+    nav a.active, nav a:hover { background:rgba(255,255,255,0.25); }
+    .btn-solid { background:white; color:var(--red); padding:7px 16px; border-radius:6px; font-size:13px; }
+    .container { padding:20px 16px; }
+    .section-title { font-size:26px; color:var(--red); text-align:center; margin:30px 0 20px; font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+    .camp-card { background:white; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+    .camp-card img { width:100%; height:160px; object-fit:cover; }
+    .camp-info { padding:20px; text-align:center; }
+    .camp-info h3 { font-size:20px; color:var(--red); margin:10px 0; }
+    .camp-info .date { font-size:18px; color:#FFD700; font-weight:600; }
+    .big-btn { display:inline-block; background:linear-gradient(45deg,#B89778,#D4AF37); color:#000; padding:14px 32px; border-radius:50px; font-weight:700; font-size:17px; box-shadow:0 10px 30px rgba(0,0,0,0.3); text-decoration:none; }
+    footer { background:#111; color:#ccc; padding:50px 20px 30px; text-align:center; font-size:14px; margin-top:60px; }
+    .footer-logo { font-size:28px; font-weight:800; color:white; }
+    .footer-logo span { color:#FFD700; }
+
+    @media (max-width: 768px) {
+      .header-main { flex-direction:column; text-align:center; }
+      nav { justify-content:center; }
+      .section-title { font-size:24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">Welcome, Indian Red Cross Society (Delhi) • NGO ID: NGO-DEL-0891</div>
+  <header>
+    <div class="header-main">
+      <div class="logo">Rakt<span>Setu</span> NGO</div>
+      <nav>
+        <a href="#" onclick="show('ngo-dash')" class="active">Home</a>
+        <a href="#" onclick="show('organize')">New Camp</a>
+        <a href="#" onclick="show('donors')">Donors</a>
+        <a href="#" onclick="show('reports')">Reports</a>
+      </nav>
+      <a href="index.html" class="btn-solid">Logout</a>
+    </div>
+  </header>
+
+  <div id="ngo-dash" class="page active">
+    <div style="background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80') center/cover; color:white; text-align:center; padding:80px 20px;">
+      <h1 style="font-size:36px;font-weight:800;">Indian Red Cross</h1>
+      <p style="font-size:18px;margin:15px 0;">Delhi State Branch</p>
+      <a href="#" onclick="show('organize')" class="big-btn">Organize Camp</a>
+    </div>
+    <div class="container">
+      <h2 class="section-title">2025 Impact</h2>
+      <div class="grid">
+        <div class="camp-card"><img src="https://images.unsplash.com/photo-1582213782179-8d0e5a7d2e9f?auto=format&fit=crop&q=80" alt=""><div class="camp-info"><h3>6,842 Units</h3><p>Collected</p></div></div>
+        <div class="camp-card"><img src="https://images.unsplash.com/photo-1607618677469-99066cddf20f?auto=format&fit=crop&q=80" alt=""><div class="camp-info"><h3>1,294 Volunteers</h3></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="organize" class="page">
+    <div class="container">
+      <h2 class="section-title">Organize Camp</h2>
+      <div style="max-width:500px;margin:0 auto;background:white;padding:30px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.15);">
+        <input type="text" placeholder="Camp Title" style="width:100%;padding:14px;margin:10px 0;border:1.5px solid #ddd;border-radius:10px;">
+        <input type="date" style="width:100%;padding:14px;margin:10px 0;border:1.5px solid #ddd;border-radius:10px;">
+        <input type="text" placeholder="Venue" style="width:100%;padding:14px;margin:10px 0;border:1.5px solid #ddd;border-radius:10px;">
+        <button style="width:100%;padding:16px;background:var(--red);color:white;border:none;border-radius:10px;font-size:17px;margin-top:15px;">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="donors" class="page"><div class="container"><h2 class="section-title">My Donors</h2><p style="text-align:center;font-size:18px;color:#555;">8,421 registered donors</p></div></div>
+  <div id="reports" class="page"><div class="container"><h2 class="section-title">Reports</h2><div style="text-align:center;"><a href="#" class="big-btn">Download 2025 Report</a></div></div></div>
+
+  <footer>
+    <div class="footer-logo">Rakt<span>Setu</span></div>
+    <p>© 2025 RaktSetu – Government of India</p>
+  </footer>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+      window.scrollTo(0,0);
+    }
+  </script>
+</body>
+</html>
